@@ -17,7 +17,10 @@ const PRIVATE_APP_ACCESS = process.env.PRIVATE_APP_ACCESS;
 
 app.get('/', async (req, res) => {
 
-    const contacts = 'https://api.hubapi.com/crm/objects/2026-09/2-73922131/67342898993';
+// mirar url para acceder a los datos en https://developers.hubspot.es/docs/api-reference/latest/crm/objects/objects/get-object?playground=open
+// nota con esta url solo se mira el esquema, posiblemente necesite los datos de crm.objects.contacts.read para extraer las propiedades que necesito
+
+    const contacts = 'https://api.hubapi.com/crm/objects/2026-09/2-73922131';
     const headers = {
         Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
         'Content-Type': 'application/json'
