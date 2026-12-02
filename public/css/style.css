@@ -1,12 +1,82 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
+:root {
+    /* Paleta de colores */
+    --color-bg-page: #ffffff;
+    --color-bg-cell: #ffffff;
+    --color-bg-header: #ffc0cb;
+    --color-text-primary: #000000;
+    --color-link: #0000ee;
+    --color-link-visited: #551a8b;
+    --color-border-cell: #999999;
 
-body, * {
-    font-family: 'Roboto', sans-serif;
-    margin: 0;
-    padding: 0;
+    /* Tipografía */
+    --font-family-base: "Times New Roman", Times, Georgia, serif;
+    --font-size-title: 2.6rem;
+    --font-size-base: 1.15rem;
+    --font-weight-bold: 700;
+    --line-height-title: 1.1;
+
+    /* Medidas y espaciados */
+    --spacing-page-margin: 16px;
+    --spacing-title-bottom: 18px;
+    --spacing-link-bottom: 16px;
+    --spacing-table-cells: 2px;
+
+    --padding-header-y: 4px;
+    --padding-header-x: 10px;
+    --padding-cell-y: 4px;
+    --padding-cell-x: 8px;
+
+    --border-width-cell: 1px;
 }
 
-h1 {
-    margin: 1rem;
+.page-body {
+    font-family: var(--font-family-base);
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-page);
+    margin: var(--spacing-page-margin);
 }
 
+.page-title {
+    font-size: var(--font-size-title);
+    font-weight: var(--font-weight-bold);
+    margin: 0 0 var(--spacing-title-bottom) 0;
+    line-height: var(--line-height-title);
+}
+
+.table-action-link {
+    display: inline-block;
+    font-size: var(--font-size-base);
+    color: var(--color-link);
+    text-decoration: underline;
+    margin-bottom: var(--spacing-link-bottom);
+}
+
+.table-action-link:visited {
+    color: var(--color-link-visited);
+}
+
+.custom-object-table {
+    border-collapse: separate;
+    border-spacing: var(--spacing-table-cells);
+    font-size: var(--font-size-base);
+}
+
+.table-header {
+    background-color: var(--color-bg-header);
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-bold);
+    text-align: center;
+    padding: var(--padding-header-y) var(--padding-header-x);
+}
+
+.table-cell {
+    border: var(--border-width-cell) solid var(--color-border-cell);
+    padding: var(--padding-cell-y) var(--padding-cell-x);
+    text-align: left;
+    background-color: var(--color-bg-cell);
+}
+
+.empty-message {
+    font-size: var(--font-size-base);
+    color: var(--color-text-primary);
+}
