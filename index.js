@@ -20,7 +20,7 @@ app.get('/', async (req, res) => {
 // mirar url para acceder a los datos en https://developers.hubspot.es/docs/api-reference/latest/crm/objects/objects/get-object?playground=open
 // nota con esta url solo se mira el esquema, posiblemente necesite los datos de crm.objects.contacts.read para extraer las propiedades que necesito
 
-    const contacts = 'https://api.hubapi.com/crm/objects/2026-09/2-73922131';
+    const contacts = 'https://api.hubapi.com/crm/objects/2026-09/2-73922131?properties=nombre_de_repositorio,hubspot_owner_id,url_del_repositorio';
     const headers = {
         Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
         'Content-Type': 'application/json'

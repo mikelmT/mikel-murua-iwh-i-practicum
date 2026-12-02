@@ -8,3 +8,19 @@ html
         h1 Custom object Table 
         a(href="/update-cobj") Add/Update this table
 
+        if data && data.length > 0
+            table(border="1")
+                thead
+                    tr
+                        th Name
+                        th Propiety
+                        th URL
+
+                tbody
+                    each item in data
+                        tr
+                            td= item.properties.nombre_de_repositorio
+                            td= item.properties.hubspot_owner_id
+                            td= item.properties.url_del_repositorio
+        else
+            p No records available.
