@@ -67,7 +67,7 @@ app.get('/update-cobj', async (req, res) => {
         //const data = response.data;
 
         // res.json(data);
-        res.render('update',{ title: 'Update Custom Object Form | Integrating With HubSpot I Practicum.', data });
+        res.render('update',{ title: 'Update Custom Object Form | Integrating With HubSpot I Practicum.' /** , data */});
         
     } catch(err) {
         console.error(err);
@@ -85,7 +85,9 @@ app.get('/update-cobj', async (req, res) => {
 app.post('/update-cobj', async (req, res) => {
     const update = {
         properties: {
-            "favorite_book": req.body.newVal
+            "nombre_de_repositorio": req.body.nombre_de_repositorio,
+            "hubspot_owner_id": req.body.hubspot_owner_id,
+            "url_del_repositorio": req.body.url_del_repositorio,
         }
     }
 

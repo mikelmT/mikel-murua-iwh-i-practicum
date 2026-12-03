@@ -5,10 +5,13 @@ html(lang="en")
         link(rel="stylesheet", href="/css/style.css")
     body
         .form-wrapper
-            p User: #{userEmail}
-            p Favorite Book: #{favoriteBook}
             form(method="POST")
-                label(for="newVal") New favorite book
-                input(type="text" name="newVal" required)
+                label(for="newVal") New Custom Object
+                input(type="text" id="newVal" name="nombre_de_repositorio" placeholder="Name" required)
+                input(type="number" name="hubspot_owner_id" placeholder="Propiety" required)
+                input(type="url" name="url_del_repositorio" placeholder="Repository URL" required)
                 input(type="submit" value="Submit")
+
             a(href="/") Return to the homepage
+
+
