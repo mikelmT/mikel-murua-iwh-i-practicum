@@ -24,16 +24,16 @@ app.get('/', async (req, res) => {
 // mirar url para acceder a los datos en https://developers.hubspot.es/docs/api-reference/latest/crm/objects/objects/get-object?playground=open
 // nota con esta url solo se mira el esquema, posiblemente necesite los datos de crm.objects.contacts.read para extraer las propiedades que necesito
 
-    const contacts = 'https://api.hubapi.com/crm/objects/2026-09/2-73922131?properties=nombre_de_repositorio,hubspot_owner_id,url_del_repositorio';
+    const objects_data = 'https://api.hubapi.com/crm/objects/2026-09/2-73922131?properties=nombre_de_repositorio,hubspot_owner_id,url_del_repositorio';
     const headers = {
         Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
         'Content-Type': 'application/json'
     }
 
     try {
-        const resp = await axios.get(contacts, { headers });
+        const resp = await axios.get(objects_data, { headers });
         const data = resp.data.results;
-        res.render('contacts', { title: 'Contacts | HubSpot APIs', data });      
+        res.render('homepage', { title: 'Contacts | HubSpot APIs', data });      
     } catch (error) {
         console.error(error);
     }
@@ -44,22 +44,30 @@ app.get('/', async (req, res) => {
 
 // * Code for Route 2 goes here
 
+
+// tienes que pasarselo en la url de peticion como parametro para que funcione: http://localhost:3000/update?id=
+// el endpoint busca el objeto usando el mail como clave.
+
 app.get('/update-cobj', async (req, res) => {
 
-    const email = req.query.email;
+    const id = req.query.id;
+    /**
+    const listaCompleta = req.query.allData ? JSON.parse(req.query.allData) : [];
+    console.log(listaCompleta); 
+ */
 
-    const getContact = `https://api.hubapi.com/crm/v3/objects/contacts/${email}?idProperty=email&properties=email,favorite_book`;
+    const getContact = `https://api.hubapi.com/crm/v3/objects/2-73922131/${id}`;
     const headers = {
         Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
         'Content-Type': 'application/json'
     };
 
     try {
-        const response = await axios.get(getContact, { headers });
-        const data = response.data;
+      //  const response = await axios.get(getContact, { headers });
+        //const data = response.data;
 
         // res.json(data);
-        res.render('update', {userEmail: data.properties.email, favoriteBook: data.properties.favorite_book});
+        res.render('update',{ title: 'Update Custom Object Form | Integrating With HubSpot I Practicum.', data });
         
     } catch(err) {
         console.error(err);

@@ -6,7 +6,8 @@ html(lang="en")
         link(rel="stylesheet", href="/css/style.css")
     body.page-body
         h1.page-title Custom object Table 
-        a.table-action-link(href="/update-cobj") Add/Update this table
+
+        a.table-action-link(href=`/update-cobj`) Add/Update this table
 
         if data && data.length > 0
             table.custom-object-table
