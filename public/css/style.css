@@ -1,82 +1,170 @@
 :root {
-    /* Paleta de colores */
+    /* Unified Color Palette (Table Theme) */
     --color-bg-page: #ffffff;
-    --color-bg-cell: #ffffff;
-    --color-bg-header: #ffc0cb;
-    --color-text-primary: #000000;
+    --color-surface: #ffffff;
+    --color-accent: #ffc0cb;
+    --color-accent-hover: #f4a6b4;
+    --color-text: #000000;
     --color-link: #0000ee;
     --color-link-visited: #551a8b;
-    --color-border-cell: #999999;
+    --color-border: #999999;
 
-    /* Tipografía */
+    /* Unified Typography */
     --font-family-base: "Times New Roman", Times, Georgia, serif;
-    --font-size-title: 2.6rem;
+    --font-size-sm: 1rem;
     --font-size-base: 1.15rem;
+    --font-size-title: 2.6rem;
     --font-weight-bold: 700;
     --line-height-title: 1.1;
 
-    /* Medidas y espaciados */
-    --spacing-page-margin: 16px;
-    --spacing-title-bottom: 18px;
-    --spacing-link-bottom: 16px;
-    --spacing-table-cells: 2px;
+    /* Unified Sizes & Spacing */
+    --layout-max-width: 900px;
+    --form-max-width: 420px;
+    --card-min-width: 250px;
 
-    --padding-header-y: 4px;
-    --padding-header-x: 10px;
-    --padding-cell-y: 4px;
-    --padding-cell-x: 8px;
+    --space-gap-cells: 2px;
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 10px;
+    --space-lg: 16px;
+    --space-xl: 18px;
 
-    --border-width-cell: 1px;
+    --border-width: 1px;
 }
 
+/* Base & Layout */
+* {
+    box-sizing: border-box;
+}
+
+body,
 .page-body {
+    max-width: var(--layout-max-width);
+    margin: var(--space-lg) auto;
+    padding: 0 var(--space-lg);
     font-family: var(--font-family-base);
-    color: var(--color-text-primary);
+    font-size: var(--font-size-base);
+    color: var(--color-text);
     background-color: var(--color-bg-page);
-    margin: var(--spacing-page-margin);
 }
 
+h1,
 .page-title {
     font-size: var(--font-size-title);
     font-weight: var(--font-weight-bold);
-    margin: 0 0 var(--spacing-title-bottom) 0;
     line-height: var(--line-height-title);
+    margin: 0 0 var(--space-xl) 0;
 }
 
+a,
 .table-action-link {
-    display: inline-block;
-    font-size: var(--font-size-base);
     color: var(--color-link);
+    font-size: var(--font-size-base);
     text-decoration: underline;
-    margin-bottom: var(--spacing-link-bottom);
 }
 
+a:visited,
 .table-action-link:visited {
     color: var(--color-link-visited);
 }
 
+.table-action-link {
+    display: inline-block;
+    margin-bottom: var(--space-lg);
+}
+
+/* Unified Tables */
+table,
 .custom-object-table {
     border-collapse: separate;
-    border-spacing: var(--spacing-table-cells);
+    border-spacing: var(--space-gap-cells);
     font-size: var(--font-size-base);
+    background-color: var(--color-surface);
+    margin-top: var(--space-lg);
 }
 
+th,
 .table-header {
-    background-color: var(--color-bg-header);
-    color: var(--color-text-primary);
+    background-color: var(--color-accent);
+    color: var(--color-text);
     font-weight: var(--font-weight-bold);
     text-align: center;
-    padding: var(--padding-header-y) var(--padding-header-x);
+    padding: var(--space-xs) var(--space-md);
+    border: none;
 }
 
+td,
 .table-cell {
-    border: var(--border-width-cell) solid var(--color-border-cell);
-    padding: var(--padding-cell-y) var(--padding-cell-x);
+    border: var(--border-width) solid var(--color-border);
+    padding: var(--space-xs) var(--space-sm);
     text-align: left;
-    background-color: var(--color-bg-cell);
+    background-color: var(--color-surface);
 }
 
 .empty-message {
     font-size: var(--font-size-base);
-    color: var(--color-text-primary);
+    color: var(--color-text);
+}
+
+/* Cards & Forms (Matched to Table Borders, Fonts & Colors) */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-lg);
+    margin-top: var(--space-lg);
+}
+
+.card,
+.form-wrapper {
+    background-color: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    padding: var(--space-lg);
+}
+
+.card {
+    flex: 1 1 var(--card-min-width);
+}
+
+.form-wrapper {
+    max-width: var(--form-max-width);
+    margin: 0 auto;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+}
+
+label {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+}
+
+input {
+    padding: var(--space-xs) var(--space-sm);
+    margin-bottom: var(--space-sm);
+    border: var(--border-width) solid var(--color-border);
+    font-family: inherit;
+    font-size: var(--font-size-base);
+    color: var(--color-text);
+    background-color: var(--color-surface);
+}
+
+button,
+input[type="submit"] {
+    padding: var(--space-xs) var(--space-md);
+    background-color: var(--color-accent);
+    color: var(--color-text);
+    border: var(--border-width) solid var(--color-border);
+    font-family: inherit;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-bold);
+    cursor: pointer;
+}
+
+button:hover,
+input[type="submit"]:hover {
+    background-color: var(--color-accent-hover);
 }
