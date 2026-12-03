@@ -81,7 +81,6 @@ app.get('/update-cobj', async (req, res) => {
 
 // * Code for Route 3 goes here
 
-
 app.post('/update-cobj', async (req, res) => {
     const update = {
         properties: {
@@ -91,20 +90,18 @@ app.post('/update-cobj', async (req, res) => {
         }
     }
 
-    const email = req.query.email;
-    const updateContact = `https://api.hubapi.com/crm/v3/objects/contacts/${email}?idProperty=email`;
+    const updateContact = `https://api.hubapi.com/crm/objects/2026-09/2-73922131`;
     const headers = {
         Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
         'Content-Type': 'application/json'
     };
 
     try { 
-        await axios.patch(updateContact, update, { headers } );
-        res.redirect('back');
+        await axios.post(updateContact, update, { headers } );
+        res.redirect('/');
     } catch(err) {
         console.error(err);
     }
-
 });
 
 /** 
